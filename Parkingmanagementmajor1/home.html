@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🅿️ ParkEase - Street Bay Scheduler</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%); 
+           
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px; /* Increased from 400px */
+            margin: 0 auto;
+            padding: 0 40px; /* Increased from 20px */
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0; /* Increased from 20px */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 28px; /* Increased from 24px */
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px; /* Increased from 15px */
+            align-items: center;
+        }
+
+        .language-selector {
+            position: relative;
+        }
+
+        .language-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 12px 18px; /* Increased from 8px 12px */
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px; /* Increased from 14px */
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Increased from 5px */
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            color: #333;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            min-width: 180px; /* Increased from 150px */
+            z-index: 1000;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 5px;
+        }
+
+        .language-dropdown.active {
+            display: block;
+            animation: fadeInDown 0.3s ease;
+        }
+
+        .language-option {
+            padding: 15px 20px; /* Increased from 12px 16px */
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Increased from 8px */
+        }
+
+        .language-option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .language-option.selected {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px; /* Increased from 18px */
+            cursor: pointer;
+            padding: 12px; /* Increased from 8px */
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0; /* Increased from 40px */
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a237e;
+            padding: 50px 40px; /* Increased from 30px 25px */
+            border-radius: 24px; /* Increased from 20px */
+            margin: 30px 0; /* Increased from 20px */
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 42px; /* Increased from 32px */
+            font-weight: 700;
+            margin-bottom: 25px; /* Increased from 15px */
+            background: linear-gradient(45deg, #1a237e, #3949ab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-style: italic;
+            font-size: 18px; /* Increased from 16px */
+            line-height: 1.6;
+            color: #424242;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 30px; /* Increased from 15px */
+            margin: 50px 0; /* Increased from 30px */
+        }
+
+        .stat-card {
+            flex: 1;
+            padding: 40px 30px; /* Increased from 25px 20px */
+            border-radius: 20px; /* Increased from 16px */
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card.active-users {
+            background: linear-gradient(135deg, #00bcd4, #26c6da);
+        }
+
+        .stat-card.parking-spots {
+            background: linear-gradient(135deg, #ff5722, #ff7043);
+        }
+
+        .stat-number {
+            font-size: 32px; /* Increased from 24px */
+            font-weight: 800;
+            margin-bottom: 8px; /* Increased from 5px */
+        }
+
+        .stat-label {
+            font-size: 16px; /* Increased from 14px */
+            opacity: 0.9;
+        }
+
+        /* Why Section */
+        .why-section {
+            margin: 60px 0; /* Increased from 40px */
+        }
+
+        .section-title {
+            font-size: 36px; /* Increased from 28px */
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px; /* Increased from 30px */
+            color: white;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            border-radius: 24px; /* Increased from 20px */
+            padding: 50px 40px; /* Increased from 30px 25px */
+            margin: 30px 0; /* Increased from 20px */
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+        }
+
+        .feature-text {
+            font-size: 18px; /* Increased from 16px */
+            line-height: 1.7;
+            color: white;
+            margin-bottom: 30px; /* Increased from 20px */
+        }
+
+        .feature-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-icon {
+            font-size: 42px; /* Increased from 32px */
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px; /* Increased from 10px */
+        }
+
+        .nav-btn {
+            width: 50px; /* Increased from 40px */
+            height: 50px; /* Increased from 40px */
+            border: none;
+            border-radius: 12px; /* Increased from 8px */
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 18px; /* Increased from 16px */
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .feature-image {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px; /* Increased from 16px */
+            padding: 40px; /* Increased from 20px */
+            text-align: center;
+            margin: 30px 0; /* Increased from 20px */
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+        }
+
+        .feature-visual {
+            font-size: 80px; /* Increased from 64px */
+            color: #1a237e;
+            margin-bottom: 15px; /* Increased from 10px */
+        }
+
+        /* Mission Section */
+        .mission {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px; /* Increased from 20px */
+            border-radius: 20px; /* Increased from 16px */
+            margin: 50px 0; /* Increased from 30px */
+            backdrop-filter: blur(10px);
+        }
+
+        .mission-text {
+            font-size: 16px; /* Increased from 14px */
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            width: 100%;
+            padding: 25px; /* Increased from 18px */
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            border: none;
+            border-radius: 20px; /* Increased from 16px */
+            font-size: 22px; /* Increased from 18px */
+            font-weight: 700;
+            cursor: pointer;
+            margin: 50px 0; /* Increased from 30px */
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 48px rgba(76, 175, 80, 0.3); /* Enhanced shadow */
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 64px rgba(76, 175, 80, 0.4); /* Enhanced shadow */
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 50px 40px; /* Increased from 30px 25px */
+            border-radius: 24px; /* Increased from 20px */
+            margin: 50px 0; /* Increased from 30px */
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Made responsive */
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            margin: 0; /* Reset margin since we use grid gap */
+            padding: 30px; /* Increased from 20px */
+            border-radius: 16px; /* Increased from 12px */
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(26, 35, 126, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon-large {
+            font-size: 64px; /* Increased from 48px */
+            margin-bottom: 20px; /* Increased from 15px */
+            color: #3949ab;
+        }
+
+        .feature-title {
+            font-size: 20px; /* Increased from 16px */
+            font-weight: 600;
+            color: #1a237e;
+            margin-bottom: 12px; /* Increased from 8px */
+        }
+
+        .feature-subtitle {
+            font-size: 16px; /* Increased from 14px */
+            color: #666;
+        }
+
+        /* About Section */
+        .about-section {
+            margin: 60px 0 80px 0; /* Increased margins */
+        }
+
+        .about-title {
+            font-size: 32px; /* Increased from 24px */
+            font-weight: 700;
+            color: white;
+            margin-bottom: 30px; /* Increased from 20px */
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            padding: 50px 0; /* Increased from 30px */
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-title {
+            font-size: 24px; /* Increased from 18px */
+            font-weight: 600;
+            margin-bottom: 15px; /* Increased from 10px */
+        }
+
+        .contact-email {
+            color: #4fc3f7;
+            text-decoration: none;
+            font-size: 18px; /* Increased from 16px */
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px; /* Increased from 20px */
+            margin: 30px 0; /* Increased from 20px */
+        }
+
+        .social-icon {
+            width: 50px; /* Increased from 40px */
+            height: 50px; /* Increased from 40px */
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 20px; /* Added font size */
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            font-size: 14px; /* Increased from 12px */
+            color: rgba(255, 255, 255, 0.7);
+            margin: 25px 0; /* Increased from 20px */
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto; /* Reduced top margin for larger modal */
+            padding: 50px; /* Increased from 30px */
+            border-radius: 24px; /* Increased from 20px */
+            width: 90%;
+            max-width: 700px; /* Increased from 500px */
+            text-align: center;
+            color: #333;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 32px; /* Increased from 28px */
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+
+        .modal h2 {
+            color: #1a237e;
+            margin-bottom: 25px; /* Increased from 20px */
+            font-size: 28px; /* Added explicit size */
+        }
+
+        .modal p {
+            margin-bottom: 25px; /* Increased from 20px */
+            line-height: 1.6;
+            font-size: 16px; /* Added explicit size */
+        }
+
+        .modal button {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            border: none;
+            padding: 15px 30px; /* Increased from 12px 24px */
+            border-radius: 12px; /* Increased from 8px */
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px; /* Added explicit size */
+            transition: all 0.3s ease;
+        }
+
+        .modal button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 30px; /* Increased from 20px */
+            right: 30px; /* Increased from 20px */
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            padding: 20px 25px; /* Increased from 15px 20px */
+            border-radius: 16px; /* Increased from 12px */
+            box-shadow: 0 12px 48px rgba(76, 175, 80, 0.3); /* Enhanced shadow */
+            z-index: 3000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+            font-size: 16px; /* Added explicit size */
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+                max-width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .stat-number {
+                font-size: 24px;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                padding: 30px;
+                max-width: 90%;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+
+            .stats {
+                gap: 20px;
+                flex-direction: column;
+            }
+
+            .social-icons {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero-card {
+                padding: 30px 20px;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+        .user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.user-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.user-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.user-dropdown-content {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    color: #333;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    min-width: 220px;
+    z-index: 1000;
+    display: none;
+    margin-top: 8px;
+}
+
+.user-dropdown-content.show {
+    display: block;
+}
+
+.user-info {
+    padding: 15px 20px;
+    border-bottom: 2px solid #f0f0f0;
+    background-color: #f8f9fa;
+    border-radius: 12px 12px 0 0;
+}
+
+.user-email-full {
+    font-weight: 600;
+    color: #1976d2;
+    word-break: break-all;
+    font-size: 14px;
+}
+
+.signout-item {
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    border-radius: 0 0 12px 12px;
+}
+
+.signout-item:hover {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🅿️ ParkEase</div>
+            <div class="header-icons">
+                <div class="language-selector">
+                    <button class="language-btn" onclick="toggleLanguageDropdown()">
+                        🌐 <span id="currentLang">English</span> ▼
+                    </button>
+            
+
+                <div class="language-dropdown" id="languageDropdown">
+                <div class="language-option selected" data-lang="English" onclick="selectLanguageEnhanced('English', '🇺🇸', this)">
+                  🇺🇸 English
+                </div>
+                <div class="language-option" data-lang="हिंदी" onclick="selectLanguageEnhanced('हिंदी', '🇮🇳', this)">
+                🇮🇳 हिंदी
+                </div>
+                <div class="language-option" data-lang="தமிழ்" onclick="selectLanguageEnhanced('தமிழ்', '🇮🇳', this)">
+               🇮🇳 தமிழ்
+                </div>
+                <div class="language-option" data-lang="తెలుగు" onclick="selectLanguageEnhanced('తెలుగు', '🇮🇳', this)">
+                🇮🇳 తెలుగు
+                </div>
+                 <div class="language-option" data-lang="ಕನ್ನಡ" onclick="selectLanguageEnhanced('ಕನ್ನಡ', '🇮🇳', this)">
+                 🇮🇳 ಕನ್ನಡ
+                </div>
+                <div class="language-option" data-lang="മലയാളം" onclick="selectLanguageEnhanced('മലയാളം', '🇮🇳', this)">
+               🇮🇳 മലയാളം
+                </div>
+</div>
+
+
+
+                </div>
+               
+                 <button class="icon-btn" onclick="window.location.href='search.html'">🔍</button>
+                <button class="icon-btn" onclick="window.location.href='contacts.html'">📱</button>
+   
+                <div class="user-dropdown">
+    <button class="user-btn" onclick="toggleUserDropdown()">
+        👤 <span class="user-email" id="userEmailBtn">Loading...</span> ▼
+    </button>
+    
+    <div class="user-dropdown-content" id="userDropdown">
+        <div class="user-info">
+            <div class="user-email-full" id="userEmailFull">Loading...</div>
+        </div>
+        <div class="signout-item" onclick="signOut()">
+            🚪 Sign Out
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-card">
+                <h1>Smart Parking & Street Bay Scheduler</h1>
+                <p class="hero-description">"Smart Parking Management" is the technology required to achieve efficient parking allocation and the intelligent use of urban spaces for mobility, convenience, and city planning.</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card active-users">
+                    <div class="stat-number" id="activeUsers">15,847</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card parking-spots">
+                    <div class="stat-number" id="parkingSpots">2,156</div>
+                    <div class="stat-label">Parking Spots</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Section -->
+        <section class="why-section">
+            <h2 class="section-title">Why Smart Parking</h2>
+            <div class="feature-card">
+                <div class="feature-text" id="featureText">
+                    Users can benefit from real-time availability tracking and automated scheduling of parking spaces across the city. We leverage AI and IoT sensors to provide seamless parking experiences. Content is aligned with modern urban mobility solutions and includes smart payment systems and navigation assistance.
+                </div>
+                <div class="feature-navigation">
+                    <div class="feature-icon" id="featureIcon">🚗</div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" onclick="previousFeature()">◀</button>
+                        <button class="nav-btn" onclick="nextFeature()">▶</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-image">
+                <div class="feature-visual pulse">🅿️</div>
+            </div>
+        </section>
+
+        <!-- Mission -->
+        <div class="mission">
+            <p class="mission-text">Our emphasis is on the development of smart cities, especially around efficient parking management, technology for mobility, accessibility and inclusion, and energizing the urban communities we serve.</p>
+        </div>
+
+        <!-- CTA Button -->
+        <!-- <button class="cta-button" onclick="handleGetStarted()">GET STARTED</button> -->
+        <button class="cta-button" onclick="window.location.href='search.html'">GET STARTED</button>
+
+        <!-- Features -->
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon-large">🔧</div>
+                <div class="feature-title">Smart Booking</div>
+                <div class="feature-subtitle">Real-time Scheduling</div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon-large">👥</div>
+                <div class="feature-title">User Management</div>
+                <div class="feature-subtitle">Account & Preferences</div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon-large">📚</div>
+                <div class="feature-title">Smart Navigation</div>
+                <div class="feature-subtitle">Continuous Guidance</div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <h2 class="about-title">About ParkEase System</h2>
+            <div class="hero-card">
+                <p>The future of urban mobility will be shaped by today's smart parking solutions that provide quality service through digital innovation, making cities more efficient and user-friendly. 'Smart Parking Management' encompasses the technology required to achieve optimal space utilization and seamless user experience through Information and Communication Technology (ICT) for commuting, leisure, business and daily activities. It does not replace traditional parking methods, instead complements and amplifies the efficiency that forms the foundation of modern urban infrastructure.</p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <footer class="contact">
+            <h3 class="contact-title">Contact Us</h3>
+            <a href="mailto:support@parkease.com" class="contact-email">support@parkease.com</a>
+            
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" class="social-icon" onclick="openSocial('facebook')"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://x.com/" class="social-icon" onclick="openSocial('twitter')"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/" class="social-icon" onclick="openSocial('instagram')"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/" class="social-icon" onclick="openSocial('linkedin')"><i class="fa-brands fa-linkedin-in"></i>
+</a>
+            </div>
+            
+            <p class="copyright">* All logos and trademarks are the properties of their respective owners</p>
+            <p class="copyright">Privacy Policy | Terms of Service</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Welcome to ParkEase!</h2>
+            <p id="modalText">Get started with smart parking management today!</p>
+            <button onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+
+
+
+</body>
+
+
+<script>
+
+
+
+
+
+
+
+
+
+
+
+
+    // Feature rotation data (will be updated based on language)
+const features = [
+    {
+        text: "Users can benefit from real-time availability tracking and automated scheduling of parking spaces across the city. We leverage AI and IoT sensors to provide seamless parking experiences.",
+        icon: "🚗"
+    },
+    {
+        text: "Smart payment integration allows for seamless transactions with multiple payment methods including mobile wallets, credit cards, and digital currencies.",
+        icon: "💳"
+    },
+    {
+        text: "Advanced analytics provide insights into parking patterns, helping optimize space utilization and reduce traffic congestion in urban areas.",
+        icon: "📊"
+    },
+    {
+        text: "Real-time navigation guides users to available parking spots, reducing time spent searching and minimizing environmental impact.",
+        icon: "🗺️"
+    }
+];
+
+let currentFeatureIndex = 0;
+let statsAnimationId;
+
+// Tamil translations object
+const tamilTranslations = {
+    // Header
+    logo: "🅿️ பார்க்கீஸ்",
+    
+    // Hero section
+    heroTitle: "ஸ்மார்ட் பார்க்கிங் & ஸ்ட்ரீட் பே ஷெட்யூலர்",
+    heroDescription: "\"ஸ்மார்ட் பார்க்கிங் மேனேஜ்மென்ட்\" என்பது திறமையான பார்க்கிங் ஒதுக்கீடு மற்றும் இயக்கம், வசதி மற்றும் நகர திட்டமிடலுக்கான நகர்ப்புற இடங்களின் அறிவார்ந்த பயன்பாட்டை அடைய தேவையான தொழில்நுட்பம்.",
+    
+    // Stats
+    activeUsersLabel: "செயலில் உள்ள பயனர்கள்",
+    parkingSpotsLabel: "பார்க்கிங் இடங்கள்",
+    
+    // Why section
+    whyTitle: "ஏன் ஸ்மார்ட் பார்க்கிங்",
+    
+    // Features in rotation
+    features: [
+        {
+            text: "பயனர்கள் நகரம் முழுவதும் பார்க்கிங் இடங்களின் நிகழ்நேர கிடைக்கும் தன்மை கண்காணிப்பு மற்றும் தானியங்கு திட்டமிடலில் இருந்து பயன்பெற முடியும். நாங்கள் AI மற்றும் IoT சென்சார்களை பயன்படுத்தி தடையற்ற பார்க்கிங் அனுபவங்களை வழங்குகிறோம்.",
+            icon: "🚗"
+        },
+        {
+            text: "ஸ்மார்ட் பேமென்ட் ஒருங்கிணைப்பு மொபைல் வாலட்கள், கிரெடிட் கார்டுகள் மற்றும் டிஜிட்டல் நாணயங்கள் உட்பட பல பேமென்ட் முறைகளுடன் தடையற்ற பரிவர்த்தனைகளை அனுமதிக்கிறது.",
+            icon: "💳"
+        },
+        {
+            text: "மேம்பட்ட பகுப்பாய்வுகள் பார்க்கிங் முறைகளில் நுண்ணறிவுகளை வழங்குகின்றன, இது இட பயன்பாட்டை மேம்படுத்துவதற்கும் நகர்ப்புற பகுதிகளில் போக்குவரத்து நெரிசலைக் குறைப்பதற்கும் உதவுகிறது.",
+            icon: "📊"
+        },
+        {
+            text: "நிகழ்நேர வழிசெலுத்தல் பயனர்களை கிடைக்கக்கூடிய பார்க்கிங் இடங்களுக்கு வழிகாட்டுகிறது, தேடுவதில் செலவிடும் நேரத்தைக் குறைத்து சுற்றுச்சூழல் தாக்கத்தைக் குறைக்கிறது.",
+            icon: "🗺️"
+        }
+    ],
+    
+    // Mission
+    missionText: "நாங்கள் ஸ்மார்ட் நகரங்களின் வளர்ச்சியில் கவனம் செலுத்துகிறோம், குறிப்பாக திறமையான பார்க்கிங் மேலாண்மை, இயக்கத்திற்கான தொழில்நுட்பம், அணுகல் மற்றும் சேர்ப்பு, மற்றும் நாங்கள் சேவை செய்யும் நகர்ப்புற சமூகங்களுக்கு ஆற்றல் அளிப்பது ஆகியவற்றில்.",
+    
+    // CTA
+    getStartedBtn: "தொடங்குங்கள்",
+    
+    // Features grid
+    smartBookingTitle: "ஸ்மார்ட் முன்பதிவு",
+    smartBookingSubtitle: "நிகழ்நேர திட்டமிடல்",
+    userManagementTitle: "பயனர் மேலாண்மை",
+    userManagementSubtitle: "கணக்கு & விருப்பத்தேர்வுகள்",
+    smartNavigationTitle: "ஸ்மார்ட் வழிசெலுத்தல்",
+    smartNavigationSubtitle: "தொடர்ச்சியான வழிகாட்டுதல்",
+    
+    // About section
+    aboutTitle: "பார்க்கீஸ் சிஸ்டம் பற்றி",
+    aboutText: "நகர்ப்புற இயக்கத்தின் எதிர்காலம் இன்றைய ஸ்மார்ட் பார்க்கிங் தீர்வுகளால் வடிவமைக்கப்படும், இது டிஜிட்டல் கண்டுபிடிப்பின் மூலம் தரமான சேவையை வழங்கி, நகரங்களை மிகவும் திறமையாகவும் பயனர் நட்பாகவும் ஆக்குகிறது. 'ஸ்மார்ட் பார்க்கிங் மேனேஜ்மென்ட்' என்பது பயணம், பிரமாதம், வணிகம் மற்றும் தினசரி நடவடிக்கைகளுக்கான தகவல் மற்றும் தொடர்பு தொழில்நுட்பம் (ICT) மூலம் உகந்த இட பயன்பாடு மற்றும் தடையற்ற பயனர் அனுபவத்தை அடைய தேவையான தொழில்நுட்பத்தை உள்ளடக்கியது.",
+    
+    // Contact
+    contactTitle: "எங்களைத் தொடர்பு கொள்ளுங்கள்",
+    
+    // Modal titles and messages
+    modals: {
+        search: {
+            title: "பார்க்கிங் தேடல்",
+            text: "எங்கள் மேம்பட்ட தேடல் வடிப்பான்களைப் பயன்படுத்தி உங்கள் பகுதியில் கிடைக்கக்கூடிய பார்க்கிங் இடங்களைக் கண்டறியவும்."
+        },
+        mobileApp: {
+            title: "மொபைல் ஆப்",
+            text: "பார்க்கீஸை வெளியில் அணுக iOS மற்றும் Android க்கான எங்கள் மொபைல் ஆப்பை டவுன்லோட் செய்யுங்கள்!"
+        },
+        settings: {
+            title: "அமைப்புகள்",
+            text: "உங்கள் பார்க்கிங் விருப்பத்தேர்வுகள், அறிவிப்பு அமைப்புகள் மற்றும் கணக்கு விவரங்களைத் தனிப்பயனாக்கவும்."
+        },
+        getStarted: {
+            title: "தொடங்குங்கள்",
+            text: "பார்க்கீஸுக்கு வரவேற்கிறோம்! உங்கள் நகரத்தில் ஸ்மார்ட் பார்க்கிங் இடங்களைக் கண்டறிந்து முன்பதிவு செய்ய இப்போதே பதிவு செய்யுங்கள்."
+        }
+    },
+    
+    // Notifications
+    notifications: {
+        welcome: "பார்க்கீஸுக்கு வரவேற்கிறோம் - உங்கள் ஸ்மார்ட் பார்க்கிங் தீர்வு!",
+        languageChanged: "மொழி தமிழ் என மாற்றப்பட்டது"
+    },
+    
+    // Modal buttons
+    gotIt: "புரிந்தது!",
+    
+    // Copyright
+    copyright1: "* அனைத்து லோகோக்கள் மற்றும் வர்த்தக முத்திரைகள் அந்தந்த உரிமையாளர்களின் சொத்துக்கள்",
+    copyright2: "தனியுரிமைக் கொள்கை | சேவை விதிமுறைகள்"
+};
+
+// English translations (original content) for switching back
+const englishTranslations = {
+    logo: "🅿️ ParkEase",
+    heroTitle: "Smart Parking & Street Bay Scheduler",
+    heroDescription: "\"Smart Parking Management\" is the technology required to achieve efficient parking allocation and the intelligent use of urban spaces for mobility, convenience, and city planning.",
+    activeUsersLabel: "Active Users",
+    parkingSpotsLabel: "Parking Spots",
+    whyTitle: "Why Smart Parking",
+    features: [
+        {
+            text: "Users can benefit from real-time availability tracking and automated scheduling of parking spaces across the city. We leverage AI and IoT sensors to provide seamless parking experiences.",
+            icon: "🚗"
+        },
+        {
+            text: "Smart payment integration allows for seamless transactions with multiple payment methods including mobile wallets, credit cards, and digital currencies.",
+            icon: "💳"
+        },
+        {
+            text: "Advanced analytics provide insights into parking patterns, helping optimize space utilization and reduce traffic congestion in urban areas.",
+            icon: "📊"
+        },
+        {
+            text: "Real-time navigation guides users to available parking spots, reducing time spent searching and minimizing environmental impact.",
+            icon: "🗺️"
+        }
+    ],
+    missionText: "Our emphasis is on the development of smart cities, especially around efficient parking management, technology for mobility, accessibility and inclusion, and energizing the urban communities we serve.",
+    getStartedBtn: "GET STARTED",
+    smartBookingTitle: "Smart Booking",
+    smartBookingSubtitle: "Real-time Scheduling",
+    userManagementTitle: "User Management",
+    userManagementSubtitle: "Account & Preferences",
+    smartNavigationTitle: "Smart Navigation",
+    smartNavigationSubtitle: "Continuous Guidance",
+    aboutTitle: "About ParkEase System",
+    aboutText: "The future of urban mobility will be shaped by today's smart parking solutions that provide quality service through digital innovation, making cities more efficient and user-friendly. 'Smart Parking Management' encompasses the technology required to achieve optimal space utilization and seamless user experience through Information and Communication Technology (ICT) for commuting, leisure, business and daily activities. It does not replace traditional parking methods, instead complements and amplifies the efficiency that forms the foundation of modern urban infrastructure.",
+    contactTitle: "Contact Us",
+    modals: {
+        search: {
+            title: "Search Parking",
+            text: "Find available parking spots in your area using our advanced search filters."
+        },
+        mobileApp: {
+            title: "Mobile App",
+            text: "Download our mobile app for iOS and Android to access ParkEase on the go!"
+        },
+        settings: {
+            title: "Settings",
+            text: "Customize your parking preferences, notification settings, and account details."
+        },
+        getStarted: {
+            title: "Get Started",
+            text: "Welcome to ParkEase! Sign up now to start finding and booking smart parking spaces in your city."
+        }
+    },
+    notifications: {
+        welcome: "Welcome to ParkEase - Your Smart Parking Solution!",
+        languageChanged: "Language changed to English"
+    },
+    gotIt: "Got it!",
+    copyright1: "* All logos and trademarks are the properties of their respective owners",
+    copyright2: "Privacy Policy | Terms of Service"
+
+
+
+    
+};
+
+
+
+
+const teluguTranslations = {
+    // Header
+    logo: "🅿️ పార్కీస్",
+    
+    // Hero section
+    heroTitle: "స్మార్ట్ పార్కింగ్ & స్ట్రీట్ పే షెడ్యూలర్",
+    heroDescription: "\"స్మార్ట్ పార్కింగ్ మేనేజ్‌మెంట్\" అనేది సమర్థవంతమైన పార్కింగ్ కేటాయింపు మరియు చలనశీలత, సౌకర్యం మరియు నగర ప్రణాళిక కోసం పట్టణ ప్రాంతాల తెలివైన వినియోగాన్ని సాధించడానికి అవసరమైన సాంకేతికత.",
+    
+    // Stats
+    activeUsersLabel: "క్రియాశీల వినియోగదారులు",
+    parkingSpotsLabel: "పార్కింగ్ స్థలాలు",
+    
+    // Why section
+    whyTitle: "ఎందుకు స్మార్ట్ పార్కింగ్",
+    
+    // Features in rotation
+    features: [
+        {
+            text: "వినియోగదారులు నగరం అంతటా పార్కింగ్ స్థలాల రియల్-టైమ్ అందుబాటు మరియు స్వయంచాలక షెడ్యూలింగ్ ట్రాకింగ్ నుండి ప్రయోజనం పొందవచ్చు. మేము అంతరాయం లేని పార్కింగ్ అనుభవాలను అందించడానికి AI మరియు IoT సెన్సర్లను ఉపయోగిస్తాము.",
+            icon: "🚗"
+        },
+        {
+            text: "స్మార్ట్ చెల్లింపు ఏకీకరణ మొబైల్ వాలెట్లు, క్రెడిట్ కార్డ్లు మరియు డిజిటల్ కరెన్సీలతో సహా అనేక చెల్లింపు పద్ధతులతో అంతరాయం లేని లావాదేవీలను అనుమతిస్తుంది.",
+            icon: "💳"
+        },
+        {
+            text: "అధునాతన విశ్లేషణలు పార్కింగ్ నమూనాలపై అంతర్దృష్టిని అందిస్తాయి, స్థల వినియోగాన్ని ఆప్టిమైజ్ చేయడానికి మరియు పట్టణ ప్రాంతాలలో ట్రాఫిక్ రద్దీని తగ్గించడానికి సహాయపడుతుంది.",
+            icon: "📊"
+        },
+        {
+            text: "రియల్-టైమ్ నావిగేషన్ వినియోగదారులను అందుబాటులో ఉన్న పార్కింగ్ స్థలాలకు మార్గనిర్దేశం చేస్తుంది, వెతకడంలో గడిపే సమయాన్ని తగ్గిస్తుంది మరియు పర్యావరణ ప్రభావాన్ని తగ్గిస్తుంది.",
+            icon: "🗺️"
+        }
+    ],
+    
+    // Mission
+    missionText: "మేము స్మార్ట్ నగరాల అభివృద్ధిపై దృష్టి సారిస్తున్నాము, ప్రత్యేకంగా సమర్థవంతమైన పార్కింగ్ నిర్వహణ, చలనశీలత కోసం సాంకేతికత, ప్రాప్యత మరియు చేర్చడం, మరియు మేము సేవ చేసే పట్టణ సమాజాలకు శక్తినిచ్చడంలో.",
+    
+    // CTA
+    getStartedBtn: "ప్రారంభించండి",
+    
+    // Features grid
+    smartBookingTitle: "స్మార్ట్ బుకింగ్",
+    smartBookingSubtitle: "రియల్-టైమ్ షెడ్యూలింగ్",
+    userManagementTitle: "వినియోగదారు నిర్వహణ",
+    userManagementSubtitle: "ఖాతా & ప్రాధాన్యతలు",
+    smartNavigationTitle: "స్మార్ట్ నావిగేషన్",
+    smartNavigationSubtitle: "నిరంతర మార్గదర్శకత్వం",
+    
+    // About section
+    aboutTitle: "పార్కీస్ సిస్టమ్ గురించి",
+    aboutText: "పట్టణ చలనశీలత యొక్క భవిష్యత్తు నేటి స్మార్ట్ పార్కింగ్ పరిష్కారాలచే రూపొందించబడుతుంది, ఇది డిజిటల్ ఆవిష్కరణ ద్వారా నాణ్యమైన సేవను అందిస్తుంది, నగరాలను మరింత సమర్థవంతంగా మరియు వినియోగదారు-స్నేహపూర్వకంగా చేస్తుంది. 'స్మార్ట్ పార్కింగ్ మేనేజ్‌మెంట్' అనేది ప్రయాణం, వినోదం, వ్యాపారం మరియు దైనందిన కార్యకలాపాల కోసం సమాచార మరియు కమ్యూనికేషన్ టెక్నాలజీ (ICT) ద్వారా సరైన స్థల వినియోగం మరియు అంతరాయం లేని వినియోగదారు అనుభవాన్ని సాధించడానికి అవసరమైన సాంకేతికతను కలిగి ఉంటుంది.",
+    
+    // Contact
+    contactTitle: "మమ్మల్ని సంప్రదించండి",
+    
+    // Modal titles and messages
+    modals: {
+        search: {
+            title: "పార్కింగ్ శోధన",
+            text: "మా అధునాతన శోధన ఫిల్టర్లను ఉపయోగించి మీ ప్రాంతంలో అందుబాటులో ఉన్న పార్కింగ్ స్థలాలను కనుగొనండి."
+        },
+        mobileApp: {
+            title: "మొబైల్ యాప్",
+            text: "పార్కీస్‌ను బయట యాక్సెస్ చేయడానికి iOS మరియు Android కోసం మా మొబైల్ యాప్‌ను డౌన్‌లోడ్ చేయండి!"
+        },
+        settings: {
+            title: "సెట్టింగ్స్",
+            text: "మీ పార్కింగ్ ప్రాధాన్యతలు, నోటిఫికేషన్ సెట్టింగ్స్ మరియు ఖాతా వివరాలను అనుకూలీకరించండి."
+        },
+        getStarted: {
+            title: "ప్రారంభించండి",
+            text: "పార్కీస్‌కు స్వాగతం! మీ నగరంలో స్మార్ట్ పార్కింగ్ స్థలాలను కనుగొనడానికి మరియు బుక్ చేయడానికి ఇప్పుడే నమోదు చేసుకోండి."
+        }
+    },
+    
+    // Notifications
+    notifications: {
+        welcome: "పార్కీస్‌కు స్వాగతం - మీ స్మార్ట్ పార్కింగ్ పరిష్కారం!",
+        languageChanged: "భాష తెలుగుకు మార్చబడింది"
+    },
+    
+    // Modal buttons
+    gotIt: "అర్థమైంది!",
+    
+    // Copyright
+    copyright1: "* అన్ని లోగోలు మరియు ట్రేడ్‌మార్క్‌లు వాటి సంబంధిత యజమానుల ఆస్తులు",
+    copyright2: "గోప్యతా విధానం | సేవా నిబంధనలు"
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Hindi translations object
+const hindiTranslations = {
+    // Header
+    logo: "🅿️ पार्कीस",
+    
+    // Hero section
+    heroTitle: "स्मार्ट पार्किंग & स्ट्रीट पे शेड्यूलर",
+    heroDescription: "\"स्मार्ट पार्किंग मैनेजमेंट\" एक कुशल पार्किंग आवंटन और गतिशीलता, सुविधा और शहरी योजना के लिए शहरी क्षेत्रों के बुद्धिमान उपयोग को प्राप्त करने के लिए आवश्यक प्रौद्योगिकी है।",
+    
+    // Stats
+    activeUsersLabel: "सक्रिय उपयोगकर्ता",
+    parkingSpotsLabel: "पार्किंग स्थल",
+    
+    // Why section
+    whyTitle: "क्यों स्मार्ट पार्किंग",
+    
+    // Features in rotation
+    features: [
+        {
+            text: "उपयोगकर्ता शहर भर में पार्किंग स्थानों की रियल-टाइम उपलब्धता ट्रैकिंग और स्वचालित शेड्यूलिंग से लाभ उठा सकते हैं। हम निर्बाध पार्किंग अनुभव प्रदान करने के लिए AI और IoT सेंसर का उपयोग करते हैं।",
+            icon: "🚗"
+        },
+        {
+            text: "स्मार्ट पेमेंट इंटीग्रेशन मोबाइल वॉलेट, क्रेडिट कार्ड और डिजिटल करेंसी सहित कई भुगतान विधियों के साथ निर्बाध लेनदेन की अनुमति देता है।",
+            icon: "💳"
+        },
+        {
+            text: "उन्नत विश्लेषण पार्किंग पैटर्न में अंतर्दृष्टि प्रदान करता है, जो स्थान उपयोग को अनुकूलित करने और शहरी क्षेत्रों में यातायात की भीड़ को कम करने में मदद करता है।",
+            icon: "📊"
+        },
+        {
+            text: "रियल-टाइम नेवीगेशन उपयोगकर्ताओं को उपलब्ध पार्किंग स्थानों तक मार्गदर्शन करता है, खोजने में लगने वाले समय को कम करता है और पर्यावरणीय प्रभाव को घटाता है।",
+            icon: "🗺️"
+        }
+    ],
+    
+    // Mission
+    missionText: "हम स्मार्ट शहरों के विकास पर ध्यान केंद्रित करते हैं, विशेष रूप से कुशल पार्किंग प्रबंधन, गतिशीलता के लिए प्रौद्योगिकी, पहुंच और समावेशन, और हमारे द्वारा सेवित शहरी समुदायों को सशक्त बनाने में।",
+    
+    // CTA
+    getStartedBtn: "शुरू करें",
+    
+    // Features grid
+    smartBookingTitle: "स्मार्ट बुकिंग",
+    smartBookingSubtitle: "रियल-टाइम शेड्यूलिंग",
+    userManagementTitle: "उपयोगकर्ता प्रबंधन",
+    userManagementSubtitle: "खाता और प्राथमिकताएं",
+    smartNavigationTitle: "स्मार्ट नेवीगेशन",
+    smartNavigationSubtitle: "निरंतर मार्गदर्शन",
+    
+    // About section
+    aboutTitle: "पार्कीस सिस्टम के बारे में",
+    aboutText: "शहरी गतिशीलता का भविष्य आज के स्मार्ट पार्किंग समाधानों द्वारा आकार दिया जा रहा है, जो डिजिटल नवाचार के माध्यम से गुणवत्तापूर्ण सेवा प्रदान करते हैं, शहरों को अधिक कुशल और उपयोगकर्ता-अनुकूल बनाते हैं। 'स्मार्ट पार्किंग मैनेजमेंट' में यात्रा, मनोरंजन, व्यापार और दैनिक गतिविधियों के लिए सूचना और संचार प्रौद्योगिकी (ICT) के माध्यम से अनुकूल स्थान उपयोग और निर्बाध उपयोगकर्ता अनुभव प्राप्त करने के लिए आवश्यक प्रौद्योगिकी शामिल है।",
+    
+    // Contact
+    contactTitle: "हमसे संपर्क करें",
+    
+    // Modal titles and messages
+    modals: {
+        search: {
+            title: "पार्किंग खोजें",
+            text: "हमारे उन्नत खोज फिल्टर का उपयोग करके अपने क्षेत्र में उपलब्ध पार्किंग स्थान खोजें।"
+        },
+        mobileApp: {
+            title: "मोबाइल ऐप",
+            text: "पार्कीस को बाहर एक्सेस करने के लिए iOS और Android के लिए हमारा मोबाइल ऐप डाउनलोड करें!"
+        },
+        settings: {
+            title: "सेटिंग्स",
+            text: "अपनी पार्किंग प्राथमिकताएं, अधिसूचना सेटिंग्स और खाता विवरण को अनुकूलित करें।"
+        },
+        getStarted: {
+            title: "शुरू करें",
+            text: "पार्कीस में आपका स्वागत है! अपने शहर में स्मार्ट पार्किंग स्थान खोजने और बुक करने के लिए अभी साइन अप करें।"
+        }
+    },
+    
+    // Notifications
+    notifications: {
+        welcome: "पार्कीस में आपका स्वागत है - आपका स्मार्ट पार्किंग समाधान!",
+        languageChanged: "भाषा हिंदी में बदल दी गई"
+    },
+    
+    // Modal buttons
+    gotIt: "समझ गया!",
+    
+    // Copyright
+    copyright1: "* सभी लोगो और ट्रेडमार्क उनके संबंधित मालिकों की संपत्ति हैं",
+    copyright2: "गोपनीयता नीति | सेवा की शर्तें"
+};
+
+
+const kannadaTranslations = {
+    // Header
+    logo: "🅿️ ಪಾರ್ಕೀಸ್",
+   
+    // Hero section
+    heroTitle: "ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್ ಮತ್ತು ಸ್ಟ್ರೀಟ್ ಪೇ ಶೆಡ್ಯೂಲರ್",
+    heroDescription: "\"ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್ ಮ್ಯಾನೇಜ್ಮೆಂಟ್\" ಎನ್ನುವುದು ಸಮರ್ಥವಾದ ಪಾರ್ಕಿಂಗ್ ಹಂಚಿಕೆ ಮತ್ತು ಚಲನಶೀಲತೆ, ಸೌಕರ್ಯ ಮತ್ತು ನಗರ ಯೋಜನೆಗಾಗಿ ನಗರ ಪ್ರದೇಶಗಳ ಬುದ್ಧಿವಂತ ಬಳಕೆಯನ್ನು ಸಾಧಿಸಲು ಅಗತ್ಯವಾದ ತಂತ್ರಜ್ಞಾನ.",
+   
+    // Stats
+    activeUsersLabel: "ಸಕ್ರಿಯ ಬಳಕೆದಾರರು",
+    parkingSpotsLabel: "ಪಾರ್ಕಿಂಗ್ ಸ್ಥಳಗಳು",
+   
+    // Why section
+    whyTitle: "ಏಕೆ ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್",
+   
+    // Features in rotation
+    features: [
+        {
+            text: "ಬಳಕೆದಾರರು ನಗರದಾದ್ಯಂತ ಪಾರ್ಕಿಂಗ್ ಸ್ಥಳಗಳ ರಿಯಲ್-ಟೈಮ್ ಲಭ್ಯತೆ ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ಶೆಡ್ಯೂಲಿಂಗ್ ಟ್ರಾಕಿಂಗ್‌ನಿಂದ ಪ್ರಯೋಜನ ಪಡೆಯಬಹುದು. ನಾವು ನಿರ್ಬಾಧ ಪಾರ್ಕಿಂಗ್ ಅನುಭವಗಳನ್ನು ಒದಗಿಸಲು AI ಮತ್ತು IoT ಸಂವೇದಕಗಳನ್ನು ಬಳಸುತ್ತೇವೆ.",
+            icon: "🚗"
+        },
+        {
+            text: "ಸ್ಮಾರ್ಟ್ ಪಾವತಿ ಏಕೀಕರಣವು ಮೊಬೈಲ್ ವ್ಯಾಲೆಟ್‌ಗಳು, ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಡಿಜಿಟಲ್ ಕರೆನ್ಸಿಗಳು ಸೇರಿದಂತೆ ಅನೇಕ ಪಾವತಿ ವಿಧಾನಗಳೊಂದಿಗೆ ನಿರ್ಬಾಧ ವ್ಯವಹಾರಗಳನ್ನು ಅನುಮತಿಸುತ್ತದೆ.",
+            icon: "💳"
+        },
+        {
+            text: "ಸುಧಾರಿತ ವಿಶ್ಲೇಷಣೆಗಳು ಪಾರ್ಕಿಂಗ್ ಮಾದರಿಗಳ ಮೇಲೆ ಒಳನೋಟವನ್ನು ಒದಗಿಸುತ್ತವೆ, ಸ್ಥಳ ಬಳಕೆಯನ್ನು ಅತ್ಯುತ್ತಮಗೊಳಿಸಲು ಮತ್ತು ನಗರ ಪ್ರದೇಶಗಳಲ್ಲಿ ಟ್ರಾಫಿಕ್ ದಟ್ಟಣೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.",
+            icon: "📊"
+        },
+        {
+            text: "ರಿಯಲ್-ಟೈಮ್ ನ್ಯಾವಿಗೇಶನ್ ಬಳಕೆದಾರರನ್ನು ಲಭ್ಯವಿರುವ ಪಾರ್ಕಿಂಗ್ ಸ್ಥಳಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ, ಹುಡುಕುವಲ್ಲಿ ಕಳೆಯುವ ಸಮಯವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ ಮತ್ತು ಪರಿಸರ ಪರಿಣಾಮವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ.",
+            icon: "🗺️"
+        }
+    ],
+   
+    // Mission
+    missionText: "ನಾವು ಸ್ಮಾರ್ಟ್ ನಗರಗಳ ಅಭಿವೃದ್ಧಿಯ ಮೇಲೆ ಗಮನ ಕೇಂದ್ರೀಕರಿಸುತ್ತೇವೆ, ವಿಶೇಷವಾಗಿ ಸಮರ್ಥವಾದ ಪಾರ್ಕಿಂಗ್ ನಿರ್ವಹಣೆ, ಚಲನಶೀಲತೆಗಾಗಿ ತಂತ್ರಜ್ಞಾನ, ಪ್ರವೇಶಿಸುವಿಕೆ ಮತ್ತು ಸೇರ್ಪಡೆ, ಮತ್ತು ನಾವು ಸೇವೆ ಮಾಡುವ ನಗರ ಸಮುದಾಯಗಳನ್ನು ಸಶಕ್ತಗೊಳಿಸುವಲ್ಲಿ.",
+   
+    // CTA
+    getStartedBtn: "ಪ್ರಾರಂಭಿಸಿ",
+   
+    // Features grid
+    smartBookingTitle: "ಸ್ಮಾರ್ಟ್ ಬುಕಿಂಗ್",
+    smartBookingSubtitle: "ರಿಯಲ್-ಟೈಮ್ ಶೆಡ್ಯೂಲಿಂಗ್",
+    userManagementTitle: "ಬಳಕೆದಾರ ನಿರ್ವಹಣೆ",
+    userManagementSubtitle: "ಖಾತೆ ಮತ್ತು ಆದ್ಯತೆಗಳು",
+    smartNavigationTitle: "ಸ್ಮಾರ್ಟ್ ನ್ಯಾವಿಗೇಶನ್",
+    smartNavigationSubtitle: "ನಿರಂತರ ಮಾರ್ಗದರ್ಶನ",
+   
+    // About section
+    aboutTitle: "ಪಾರ್ಕೀಸ್ ಸಿಸ್ಟಂ ಬಗ್ಗೆ",
+    aboutText: "ನಗರ ಚಲನಶೀಲತೆಯ ಭವಿಷ್ಯವು ಇಂದಿನ ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್ ಪರಿಹಾರಗಳಿಂದ ರೂಪಿಸಲ್ಪಡುತ್ತದೆ, ಇದು ಡಿಜಿಟಲ್ ಆವಿಷ್ಕಾರದ ಮೂಲಕ ಗುಣಮಟ್ಟದ ಸೇವೆಯನ್ನು ಒದಗಿಸುತ್ತದೆ, ನಗರಗಳನ್ನು ಹೆಚ್ಚು ಸಮರ್ಥವಾಗಿ ಮತ್ತು ಬಳಕೆದಾರ-ಸ್ನೇಹಿಯಾಗಿ ಮಾಡುತ್ತದೆ. 'ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್ ಮ್ಯಾನೇಜ್ಮೆಂಟ್' ಎನ್ನುವುದು ಪ್ರಯಾಣ, ಮನರಂಜನೆ, ವ್ಯಾಪಾರ ಮತ್ತು ದೈನಂದಿನ ಚಟುವಟಿಕೆಗಳಿಗಾಗಿ ಮಾಹಿತಿ ಮತ್ತು ಸಂವಹನ ತಂತ್ರಜ್ಞಾನ (ICT) ಮೂಲಕ ಸರಿಯಾದ ಸ್ಥಳ ಬಳಕೆ ಮತ್ತು ನಿರ್ಬಾಧ ಬಳಕೆದಾರ ಅನುಭವವನ್ನು ಸಾಧಿಸಲು ಅಗತ್ಯವಾದ ತಂತ್ರಜ್ಞಾನವನ್ನು ಒಳಗೊಂಡಿದೆ.",
+   
+    // Contact
+    contactTitle: "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+   
+    // Modal titles and messages
+    modals: {
+        search: {
+            title: "ಪಾರ್ಕಿಂಗ್ ಹುಡುಕಾಟ",
+            text: "ನಮ್ಮ ಸುಧಾರಿತ ಹುಡುಕಾಟ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಬಳಸಿ ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ ಲಭ್ಯವಿರುವ ಪಾರ್ಕಿಂಗ್ ಸ್ಥಳಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಿ."
+        },
+        mobileApp: {
+            title: "ಮೊಬೈಲ್ ಆ್ಯಪ್",
+            text: "ಪಾರ್ಕೀಸ್‌ನ್ನು ಹೊರಗಿರುವಾಗ ಪ್ರವೇಶಿಸಲು iOS ಮತ್ತು Android ಗಾಗಿ ನಮ್ಮ ಮೊಬೈಲ್ ಆ್ಯಪ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ!"
+        },
+        settings: {
+            title: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+            text: "ನಿಮ್ಮ ಪಾರ್ಕಿಂಗ್ ಆದ್ಯತೆಗಳು, ಅಧಿಸೂಚನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಖಾತೆ ವಿವರಗಳನ್ನು ಅನುಕೂಲಿಸಿ."
+        },
+        getStarted: {
+            title: "ಪ್ರಾರಂಭಿಸಿ",
+            text: "ಪಾರ್ಕೀಸ್‌ಗೆ ಸ್ವಾಗತ! ನಿಮ್ಮ ನಗರದಲ್ಲಿ ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್ ಸ್ಥಳಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಲು ಮತ್ತು ಬುಕ್ ಮಾಡಲು ಈಗಲೇ ನೋಂದಣಿ ಮಾಡಿ."
+        }
+    },
+   
+    // Notifications
+    notifications: {
+        welcome: "ಪಾರ್ಕೀಸ್‌ಗೆ ಸ್ವಾಗತ - ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್ ಪಾರ್ಕಿಂಗ್ ಪರಿಹಾರ!",
+        languageChanged: "ಭಾಷೆಯನ್ನು ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಲಾಗಿದೆ"
+    },
+   
+    // Modal buttons
+    gotIt: "ಅರ್ಥವಾಯಿತು!",
+   
+    // Copyright
+    copyright1: "* ಎಲ್ಲಾ ಲೋಗೋಗಳು ಮತ್ತು ಟ್ರೇಡ್‌ಮಾರ್ಕ್‌ಗಳು ಅವುಗಳ ಸಂಬಂಧಿತ ಮಾಲೀಕರ ಆಸ್ತಿ",
+    copyright2: "ಗೌಪ್ಯತಾ ನೀತಿ | ಸೇವೆಯ ನಿಯಮಗಳು"
+};
+
+
+
+
+
+
+
+
+
+
+
+// Malayalam translations
+const malayalamTranslations = {
+    // Header
+    logo: "🅿️ പാർക്കീസ്",
+    
+    // Hero section
+    heroTitle: "സ്മാർട്ട് പാർക്കിംഗ് & സ്ട്രീറ്റ് പേ ഷെഡ്യൂളർ",
+    heroDescription: "\"സ്മാർട്ട് പാർക്കിംഗ് മാനേജ്മെന്റ്\" എന്നത് കാര്യക്ഷമമായ പാർക്കിംഗ് വിഹിതവും ചലനാത്മകത, സൗകര്യവും നഗര ആസൂത്രണവുമായി നഗര പ്രദേശങ്ങളുടെ ബുദ്ധിപരമായ ഉപയോഗം കൈവരിക്കുന്നതിന് ആവശ്യമായ സാങ്കേതികവിദ്യയാണ്.",
+    
+    // Stats
+    activeUsersLabel: "സജീവ ഉപയോക്താക്കൾ",
+    parkingSpotsLabel: "പാർക്കിംഗ് സ്ഥലങ്ങൾ",
+    
+    // Why section
+    whyTitle: "എന്തുകൊണ്ട് സ്മാർട്ട് പാർക്കിംഗ്",
+    
+    // Features in rotation
+    features: [
+        {
+            text: "ഉപയോക്താക്കൾക്ക് നഗരത്തിലുടനീളം പാർക്കിംഗ് സ്ഥലങ്ങളുടെ റിയൽ-ടൈം ലഭ്യത ട്രാക്കിംഗും ഓട്ടോമേറ്റിക് ഷെഡ്യൂളിംഗും പ്രയോജനപ്പെടുത്താം. തടസ്സമില്ലാത്ത പാർക്കിംഗ് അനുഭവം നൽകാൻ ഞങ്ങൾ AI, IoT സെൻസറുകൾ ഉപയോഗിക്കുന്നു.",
+            icon: "🚗"
+        },
+        {
+            text: "സ്മാർട്ട് പേമെന്റ് ഇന്റഗ്രേഷൻ മൊബൈൽ വാലറ്റുകൾ, ക്രെഡിറ്റ് കാർഡുകൾ, ഡിജിറ്റൽ കറൻസി എന്നിവ ഉൾപ്പെടെ ഒന്നിലധികം പേമെന്റ് രീതികളോടൊപ്പം തടസ്സമില്ലാത്ത ഇടപാടുകൾ അനുവദിക്കുന്നു.",
+            icon: "💳"
+        },
+        {
+            text: "വിപുലമായ അനലിറ്റിക്സ് പാർക്കിംഗ് പാറ്റേണുകളിൽ ഉൾക്കാഴ്ചകൾ നൽകുന്നു, ഇത് സ്ഥല ഉപയോഗം അനുകൂലമാക്കാനും നഗര പ്രദേശങ്ങളിലെ ട്രാഫിക് തിരക്ക് കുറയ്ക്കാനും സഹായിക്കുന്നു.",
+            icon: "📊"
+        },
+        {
+            text: "റിയൽ-ടൈം നാവിഗേഷൻ ഉപയോക്താക്കളെ ലഭ്യമായ പാർക്കിംഗ് സ്ഥലങ്ങളിലേക്ക് വഴികാട്ടുന്നു, തിരയാനുള്ള സമയം കുറയ്ക്കുകയും പാരിസ്ഥിതിക ആഘാതം കുറയ്ക്കുകയും ചെയ്യുന്നു.",
+            icon: "🗺️"
+        }
+    ],
+    
+    // Mission
+    missionText: "ഞങ്ങൾ സ്മാർട്ട് സിറ്റി വികസനത്തിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നു, പ്രത്യേകിച്ച് കാര്യക്ഷമമായ പാർക്കിംഗ് മാനേജ്മെന്റ്, ചലനാത്മകതയ്ക്കുള്ള സാങ്കേതികവിദ്യ, പ്രവേശനക്ഷമതയും ഉൾപ്പെടുത്തലും, ഞങ്ങൾ സേവനം നൽകുന്ന നഗര സമുദായങ്ങളെ ശാക്തീകരിക്കലും.",
+    
+    // CTA
+    getStartedBtn: "ആരംഭിക്കുക",
+    
+    // Features grid
+    smartBookingTitle: "സ്മാർട്ട് ബുക്കിംഗ്",
+    smartBookingSubtitle: "റിയൽ-ടൈം ഷെഡ്യൂളിംഗ്",
+    userManagementTitle: "ഉപയോക്തൃ മാനേജ്മെന്റ്",
+    userManagementSubtitle: "അക്കൗണ്ട് & മുൻഗണനകൾ",
+    smartNavigationTitle: "സ്മാർട്ട് നാവിഗേഷൻ",
+    smartNavigationSubtitle: "തുടർച്ചയായ വഴികാട്ടൽ",
+    
+    // About section
+    aboutTitle: "പാർക്കീസ് സിസ്റ്റത്തെക്കുറിച്ച്",
+    aboutText: "നഗര ചലനാത്മകതയുടെ ഭാവി ഇന്നത്തെ സ്മാർട്ട് പാർക്കിംഗ് പരിഹാരങ്ങളാൽ രൂപപ്പെടുത്തപ്പെടുന്നു, ഡിജിറ്റൽ നൂതനത്വത്തിലൂടെ ഗുണനിലവാരമുള്ള സേവനം നൽകുന്നു, നഗരങ്ങളെ കൂടുതൽ കാര്യക്ഷമവും ഉപയോക്തൃ-സൗഹൃദവുമാക്കുന്നു. 'സ്മാർട്ട് പാർക്കിംഗ് മാനേജ്മെന്റ്' യാത്ര, വിനോദം, ബിസിനസ്സ്, ദൈനംദിന പ്രവർത്തനങ്ങൾ എന്നിവയ്ക്കായി വിവരങ്ങളും ആശയവിനിമയ സാങ്കേതികവിദ്യയും (ICT) വഴി അനുകൂലമായ സ്ഥല ഉപയോഗവും തടസ്സമില്ലാത്ത ഉപയോക്തൃ അനുഭവവും നേടുന്നതിന് ആവശ്യമായ സാങ്കേതികവിദ്യ ഉൾക്കൊള്ളുന്നു.",
+    
+    // Contact
+    contactTitle: "ഞങ്ങളെ ബന്ധപ്പെടുക",
+    
+    // Modal titles and messages
+    modals: {
+        search: {
+            title: "പാർക്കിംഗ് കണ്ടെത്തുക",
+            text: "നിങ്ങളുടെ പ്രദേശത്ത് ലഭ്യമായ പാർക്കിംഗ് സ്ഥലങ്ങൾ കണ്ടെത്താൻ ഞങ്ങളുടെ വിപുലമായ സെർച്ച് ഫിൽറ്ററുകൾ ഉപയോഗിക്കുക."
+        },
+        mobileApp: {
+            title: "മൊബൈൽ ആപ്പ്",
+            text: "പാർക്കീസ് യാത്രയിൽ ആക്സസ് ചെയ്യാൻ iOS, Android എന്നിവയ്ക്കായുള്ള ഞങ്ങളുടെ മൊബൈൽ ആപ്പ് ഡൗൺലോഡ് ചെയ്യുക!"
+        },
+        settings: {
+            title: "സെറ്റിംഗുകൾ",
+            text: "നിങ്ങളുടെ പാർക്കിംഗ് മുൻഗണനകൾ, അറിയിപ്പ് സെറ്റിംഗുകൾ, അക്കൗണ്ട് വിശദാംശങ്ങൾ എന്നിവ കസ്റ്റമൈസ് ചെയ്യുക."
+        },
+        getStarted: {
+            title: "ആരംഭിക്കുക",
+            text: "പാർക്കീസിലേക്ക് സ്വാഗതം! നിങ്ങളുടെ നഗരത്തിൽ സ്മാർട്ട് പാർക്കിംഗ് സ്ഥലങ്ങൾ കണ്ടെത്താനും ബുക്ക് ചെയ്യാനും ഇപ്പോൾ സൈൻ അപ്പ് ചെയ്യുക."
+        }
+    },
+    
+    // Notifications
+    notifications: {
+        welcome: "പാർക്കീസിലേക്ക് സ്വാഗതം - നിങ്ങളുടെ സ്മാർട്ട് പാർക്കിംഗ് പരിഹാരം!",
+        languageChanged: "ഭാഷ മലയാളത്തിലേക്ക് മാറ്റി"
+    },
+    
+    // Modal buttons
+    gotIt: "മനസ്സിലായി!",
+    
+    // Copyright
+    copyright1: "* എല്ലാ ലോഗോകളും ട്രേഡ്മാർക്കുകളും അതത് ഉടമകളുടെ സ്വത്താണ്",
+    copyright2: "സ്വകാര്യതാ നയം | സേവന നിബന്ധനകൾ"
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Current language state
+let currentLanguage = 'English';
+let currentTranslations = englishTranslations;
+// let currentFeatureIndex = 0;
+
+// Function to translate the entire page
+function translatePage(language, translations) {
+    currentLanguage = language;
+    currentTranslations = translations;
+    
+    // Update header
+    document.querySelector('.logo').textContent = translations.logo;
+    
+    // Update hero section
+    document.querySelector('.hero h1').textContent = translations.heroTitle;
+    document.querySelector('.hero-description').textContent = translations.heroDescription;
+    
+    // Update stats labels
+    document.querySelector('.active-users .stat-label').textContent = translations.activeUsersLabel;
+    document.querySelector('.parking-spots .stat-label').textContent = translations.parkingSpotsLabel;
+    
+    // Update why section
+    document.querySelector('.section-title').textContent = translations.whyTitle;
+    
+    // Update current feature (keep current index)
+    const currentFeature = translations.features[currentFeatureIndex];
+    document.getElementById('featureText').textContent = currentFeature.text;
+    document.getElementById('featureIcon').textContent = currentFeature.icon;
+    
+    // Update mission text
+    document.querySelector('.mission-text').textContent = translations.missionText;
+    
+    // Update CTA button
+    document.querySelector('.cta-button').textContent = translations.getStartedBtn;
+    
+    // Update features grid
+    const featureItems = document.querySelectorAll('.feature-item');
+    if (featureItems.length >= 3) {
+        featureItems[0].querySelector('.feature-title').textContent = translations.smartBookingTitle;
+        featureItems[0].querySelector('.feature-subtitle').textContent = translations.smartBookingSubtitle;
+        featureItems[1].querySelector('.feature-title').textContent = translations.userManagementTitle;
+        featureItems[1].querySelector('.feature-subtitle').textContent = translations.userManagementSubtitle;
+        featureItems[2].querySelector('.feature-title').textContent = translations.smartNavigationTitle;
+        featureItems[2].querySelector('.feature-subtitle').textContent = translations.smartNavigationSubtitle;
+    }
+    
+    // Update about section
+    const aboutTitle = document.querySelector('.about-title');
+    if (aboutTitle) aboutTitle.textContent = translations.aboutTitle;
+    
+    const aboutText = document.querySelector('.about-section .hero-card p');
+    if (aboutText) aboutText.textContent = translations.aboutText;
+    
+    // Update contact section
+    const contactTitle = document.querySelector('.contact-title');
+    if (contactTitle) contactTitle.textContent = translations.contactTitle;
+    
+    // Update copyright text
+    const copyrightElements = document.querySelectorAll('.copyright');
+    if (copyrightElements.length >= 2) {
+        copyrightElements[0].textContent = translations.copyright1;
+        copyrightElements[1].textContent = translations.copyright2;
+    }
+    
+    // Update modal button text
+    const modalButton = document.querySelector('.modal button');
+    if (modalButton) modalButton.textContent = translations.gotIt;
+}
+
+// Language dropdown functionality
+function toggleLanguageDropdown() {
+    const dropdown = document.getElementById('languageDropdown');
+    dropdown.classList.toggle('active');
+}
+
+// Enhanced selectLanguage function with translation support for Hindi
+function selectLanguage(language, flag, element) {
+    document.getElementById('currentLang').textContent = language;
+    
+    // Remove selected class from all options
+    const options = document.querySelectorAll('.language-option');
+    options.forEach(option => option.classList.remove('selected'));
+    
+    // Add selected class to clicked option
+    element.classList.add('selected');
+    
+    // Close dropdown
+    document.getElementById('languageDropdown').classList.remove('active');
+    
+    // Translate the page based on selected language
+    if (language === 'हिंदी') {
+        translatePage(language, hindiTranslations);
+        showNotification(hindiTranslations.notifications.languageChanged);
+    } else if (language === 'മലയാളം') {
+        translatePage(language, malayalamTranslations);
+        showNotification(malayalamTranslations.notifications.languageChanged);
+    } else if (language === 'ಕನ್ನಡ') {
+        translatePage(language, kannadaTranslations);
+        showNotification(kannadaTranslations.notifications.languageChanged);
+    } else if (language === 'தமிழ்') {
+        translatePage(language, tamilTranslations);
+        showNotification(tamilTranslations.notifications.languageChanged);
+    } else if (language === 'తెలుగు') {
+        translatePage(language, teluguTranslations);
+        showNotification(teluguTranslations.notifications.languageChanged);
+    } else {
+        // Default to English
+        translatePage('English', englishTranslations);
+        showNotification(`Language changed to ${language}`);
+    }
+}
+
+// Enhanced feature navigation functions that work with current language
+function nextFeature() {
+    currentFeatureIndex = (currentFeatureIndex + 1) % currentTranslations.features.length;
+    updateFeature();
+}
+
+function previousFeature() {
+    currentFeatureIndex = (currentFeatureIndex - 1 + currentTranslations.features.length) % currentTranslations.features.length;
+    updateFeature();
+}
+
+function updateFeature() {
+    const feature = currentTranslations.features[currentFeatureIndex];
+    const featureText = document.getElementById('featureText');
+    const featureIcon = document.getElementById('featureIcon');
+    
+    if (featureText) featureText.textContent = feature.text;
+    if (featureIcon) featureIcon.textContent = feature.icon;
+}
+
+// Enhanced modal functions with translations
+function showSearch() {
+    const modal = currentTranslations.modals.search;
+    showModal(modal.title, modal.text);
+}
+
+function showMobileApp() {
+    const modal = currentTranslations.modals.mobileApp;
+    showModal(modal.title, modal.text);
+}
+
+function showSettings() {
+    const modal = currentTranslations.modals.settings;
+    showModal(modal.title, modal.text);
+}
+
+// Get Started functionality with translation
+function handleGetStarted() {
+    const modal = currentTranslations.modals.getStarted;
+    showModal(modal.title, modal.text);
+}
+
+// Modal functions
+function showModal(title, text) {
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modal = document.getElementById('modal');
+    
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalText) modalText.textContent = text;
+    if (modal) modal.style.display = 'block';
+}
+
+function closeModal() {
+    const modal = document.getElementById('modal');
+    if (modal) modal.style.display = 'none';
+}
+
+// Social media functions
+function openSocial(platform) {
+    const urls = {
+        facebook: 'https://facebook.com/parkease',
+        twitter: 'https://twitter.com/parkease',
+        instagram: 'https://instagram.com/parkease',
+        linkedin: 'https://linkedin.com/company/parkease'
+    };
+    
+    // Create notification message based on current language
+    let notificationMessage;
+    if (currentLanguage === 'हिंदी') {
+        notificationMessage = `${platform.charAt(0).toUpperCase() + platform.slice(1)} खुल रहा है...`;
+    } else if (currentLanguage === 'ಕನ್ನಡ') {
+        notificationMessage = `${platform.charAt(0).toUpperCase() + platform.slice(1)} ತೆರೆಯಲಾಗುತ್ತಿದೆ...`;
+    } else if (currentLanguage === 'தமிழ்') {
+        notificationMessage = `${platform.charAt(0).toUpperCase() + platform.slice(1)} திறக்கப்படுகிறது...`;
+    } else if (currentLanguage === 'తెలుగు') {
+        notificationMessage = `${platform.charAt(0).toUpperCase() + platform.slice(1)} తెరవబడుతోంది...`;
+    } else {
+        notificationMessage = `Opening ${platform.charAt(0).toUpperCase() + platform.slice(1)}...`;
+    }
+    
+    showNotification(notificationMessage);
+    // In a real app, you would open the URL: window.open(urls[platform], '_blank');
+}
+
+// Notification system
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    
+    if (notification && notificationText) {
+        notificationText.textContent = message;
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+}
+
+// Animate statistics with localized number formatting
+function animateStats() {
+    const activeUsersEl = document.getElementById('activeUsers');
+    const parkingSpotsEl = document.getElementById('parkingSpots');
+    
+    if (!activeUsersEl || !parkingSpotsEl) return;
+    
+    let users = 15847;
+    let spots = 2156;
+    
+    setInterval(() => {
+        users += Math.floor(Math.random() * 5) - 2; // Random change -2 to +2
+        spots += Math.floor(Math.random() * 3) - 1; // Random change -1 to +1
+        
+        // Keep values in reasonable range
+        users = Math.max(15000, Math.min(20000, users));
+        spots = Math.max(2000, Math.min(3000, spots));
+        
+        // Format numbers based on current language locale
+        let locale = 'en-US';
+        if (currentLanguage === 'हिंदी') {
+            locale = 'hi-IN';
+        } else if (currentLanguage === 'മലയാളം') {
+            locale = 'ml-IN';
+        } else if (currentLanguage === 'ಕನ್ನಡ') {
+            locale = 'kn-IN';
+        } else if (currentLanguage === 'தமிழ்') {
+            locale = 'ta-IN';
+        } else if (currentLanguage === 'తెలుగు') {
+            locale = 'te-IN';
+        }
+        
+        activeUsersEl.textContent = users.toLocaleString(locale);
+        parkingSpotsEl.textContent = spots.toLocaleString(locale);
+    }, 5000);
+}
+
+// Language detection and auto-selection based on user preference
+function detectUserLanguage() {
+    // Check for saved language preference
+    try {
+        const savedLanguage = localStorage.getItem('preferredLanguage');
+        if (savedLanguage) {
+            return savedLanguage;
+        }
+    } catch (e) {
+        // Handle cases where localStorage is not available
+        console.log('Could not access localStorage for language preference');
+    }
+    
+    // Check browser language
+    const browserLang = navigator.language || navigator.userLanguage;
+    if (browserLang.startsWith('hi')) {
+        return 'हिंदी';
+    } else if (browserLang.startsWith('ml')) {
+        return 'മലയാളം';
+    } else if (browserLang.startsWith('kn')) {
+        return 'ಕನ್ನಡ';
+    } else if (browserLang.startsWith('ta')) {
+        return 'தமிழ்';
+    } else if (browserLang.startsWith('te')) {
+        return 'తెలుగు';
+    }
+    
+    return 'English';
+}
+
+// Save language preference
+function saveLanguagePreference(language) {
+    try {
+        localStorage.setItem('preferredLanguage', language);
+    } catch (e) {
+        // Handle cases where localStorage is not available
+        console.log('Could not save language preference');
+    }
+}
+
+// Enhanced selectLanguage function with preference saving
+function selectLanguageEnhanced(language, flag, element) {
+    selectLanguage(language, flag, element);
+    saveLanguagePreference(language);
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('modal');
+    const languageDropdown = document.getElementById('languageDropdown');
+    
+    if (event.target === modal) {
+        closeModal();
+    }
+    
+    // Close language dropdown when clicking outside
+    if (!event.target.closest('.language-selector')) {
+        if (languageDropdown) languageDropdown.classList.remove('active');
+    }
+}
+
+// Auto-rotate features function that works with current language
+function startFeatureRotation() {
+    setInterval(() => {
+        nextFeature();
+    }, 8000);
+}
+
+// Enhanced initialization with language detection
+function initApp() {
+    // Detect and set initial language
+    const detectedLanguage = detectUserLanguage();
+    
+    if (detectedLanguage === 'हिंदी') {
+        translatePage(detectedLanguage, hindiTranslations);
+        // Update UI to show Hindi as selected
+        const hindiOption = document.querySelector('[data-lang="हिंदी"]');
+        if (hindiOption) {
+            document.getElementById('currentLang').textContent = 'हिंदी';
+            hindiOption.classList.add('selected');
+        }
+    } else if (detectedLanguage === 'മലയാളം') {
+        translatePage(detectedLanguage, malayalamTranslations);
+        // Update UI to show Malayalam as selected
+        const malayalamOption = document.querySelector('[data-lang="മലയാളം"]');
+        if (malayalamOption) {
+            document.getElementById('currentLang').textContent = 'മലയാളം';
+            malayalamOption.classList.add('selected');
+        }
+    } else if (detectedLanguage === 'ಕನ್ನಡ') {
+        translatePage(detectedLanguage, kannadaTranslations);
+        // Update UI to show Kannada as selected
+        const kannadaOption = document.querySelector('[data-lang="ಕನ್ನಡ"]');
+        if (kannadaOption) {
+            document.getElementById('currentLang').textContent = 'ಕನ್ನಡ';
+            kannadaOption.classList.add('selected');
+        }
+    } else if (detectedLanguage === 'தமிழ்') {
+        translatePage(detectedLanguage, tamilTranslations);
+        // Update UI to show Tamil as selected
+        const tamilOption = document.querySelector('[data-lang="தமிழ்"]');
+        if (tamilOption) {
+            document.getElementById('currentLang').textContent = 'தமிழ்';
+            tamilOption.classList.add('selected');
+        }
+    } else if (detectedLanguage === 'తెలుగు') {
+        translatePage(detectedLanguage, teluguTranslations);
+        // Update UI to show Telugu as selected
+        const teluguOption = document.querySelector('[data-lang="తెలుగు"]');
+        if (teluguOption) {
+            document.getElementById('currentLang').textContent = 'తెలుగు';
+            teluguOption.classList.add('selected');
+        }
+    }
+    
+    animateStats();
+    startFeatureRotation();
+    
+    // Show welcome notification after 2 seconds in current language
+    setTimeout(() => {
+        showNotification(currentTranslations.notifications.welcome);
+    }, 2000);
+}
+
+// Start the app when page loads
+document.addEventListener('DOMContentLoaded', initApp);
+
+// Keyboard shortcuts with language support
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeModal();
+        const languageDropdown = document.getElementById('languageDropdown');
+        if (languageDropdown) languageDropdown.classList.remove('active');
+    }
+    
+    // Quick language switching with keyboard shortcuts
+    if (event.ctrlKey && event.shiftKey) {
+        switch(event.key) {
+            case 'E':
+                // Switch to English
+                const englishOption = document.querySelector('[data-lang="English"]');
+                if (englishOption) selectLanguageEnhanced('English', '🇺🇸', englishOption);
+                break;
+            case 'H':
+                // Switch to Hindi
+                const hindiOption = document.querySelector('[data-lang="हिंदी"]');
+                if (hindiOption) selectLanguageEnhanced('हिंदी', '🇮🇳', hindiOption);
+                break;
+            case 'M':
+                // Switch to Malayalam
+                const malayalamOption = document.querySelector('[data-lang="മലയാളം"]');
+                if (malayalamOption) selectLanguageEnhanced('മലയാളം', '🇮🇳', malayalamOption);
+                break;
+            case 'K':
+                // Switch to Kannada
+                const kannadaOption = document.querySelector('[data-lang="ಕನ್ನಡ"]');
+                if (kannadaOption) selectLanguageEnhanced('ಕನ್ನಡ', '🇮🇳', kannadaOption);
+                break;
+                // Switch to Tamil
+                const tamilOption = document.querySelector('[data-lang="தமிழ்"]');
+                if (tamilOption) selectLanguageEnhanced('தமிழ்', '🇮🇳', tamilOption);
+                break;
+            case 'U':
+                // Switch to Telugu (U for Telugu since T is taken by Tamil)
+                const teluguOption = document.querySelector('[data-lang="తెలుగు"]');
+                if (teluguOption) selectLanguageEnhanced('తెలుగు', '🇮🇳', teluguOption);
+                break;
+        }
+    }
+});
+
+// Utility function to get current language translations
+function getCurrentTranslations() {
+    return currentTranslations;
+}
+
+// Utility function to get current language code
+function getCurrentLanguage() {
+    return currentLanguage;
+}
+
+// Export functions for use in other modules if needed
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        translatePage,
+        selectLanguage: selectLanguageEnhanced,
+        getCurrentTranslations,
+        getCurrentLanguage,
+        showNotification
+    };
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let dropdownOpen = false;
+
+function getUserEmail() {
+    return sessionStorage.getItem('userEmail') || 
+           localStorage.getItem('userEmail') || 
+           'guest@example.com';
+}
+
+function updateEmailDisplay() {
+    const email = getUserEmail();
+    const btnElement = document.getElementById('userEmailBtn');
+    const fullElement = document.getElementById('userEmailFull');
+    
+    if (btnElement && fullElement) {
+        btnElement.textContent = email;
+        fullElement.textContent = email;
+    }
+}
+
+function toggleUserDropdown() {
+    const dropdown = document.getElementById('userDropdown');
+    
+    if (dropdown) {
+        if (dropdownOpen) {
+            dropdown.classList.remove('show');
+            dropdownOpen = false;
+        } else {
+            dropdown.classList.add('show');
+            dropdownOpen = true;
+        }
+    }
+}
+
+function signOut() {
+    if (confirm('Are you sure you want to sign out?')) {
+        sessionStorage.removeItem('userEmail');
+        sessionStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('isLoggedIn');
+        
+        alert('You have been signed out successfully!');
+        // window.location.href = 'login.html';
+        window.location.href = 'index.html';
+    }
+}
+
+function setUserEmail(email) {
+    sessionStorage.setItem('userEmail', email);
+    sessionStorage.setItem('isLoggedIn', 'true');
+    updateEmailDisplay();
+}
+
+document.addEventListener('click', function(event) {
+    const dropdown = document.getElementById('userDropdown');
+    const userDropdown = document.querySelector('.user-dropdown');
+    
+    if (dropdown && userDropdown && !userDropdown.contains(event.target)) {
+        dropdown.classList.remove('show');
+        dropdownOpen = false;
+    }
+});
+
+window.addEventListener('load', function() {
+    updateEmailDisplay();
+});
+
+
+
+
+
+
+
+
+
+
+// // After validating login credentials
+// setUserEmail(userEmailFromForm); // Replace with actual email
+// window.location.href = 'home.html';
+
+
+
+
+
+
+</script>
+
+</html>

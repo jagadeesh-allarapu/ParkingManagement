@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Parking Slots - ParkEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .search-info {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .search-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            color: #34495e;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3949ab;
+        }
+
+        .slots-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .floor-section {
+            margin-bottom: 40px;
+        }
+
+        .floor-title {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .slot-card {
+            background: #27ae60;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+            border: 3px solid transparent;
+        }
+
+        .slot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+        }
+
+        .slot-card.occupied {
+            background: #e74c3c;
+            cursor: not-allowed;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .slot-card.selected {
+            background: #f39c12;
+            border: 3px solid #e67e22;
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.5);
+        }
+
+        .slot-card.occupied:hover {
+            transform: none;
+        }
+
+        .slot-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .slot-floor {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .slot-status {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .slot-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .booking-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3949ab;
+            box-shadow: 0 0 10px rgba(57, 73, 171, 0.2);
+        }
+
+        .slot-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3949ab;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        .payment-section {
+            margin-top: 25px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #3949ab;
+            background: #f8f9fa;
+        }
+
+        .payment-option.selected {
+            border-color: #3949ab;
+            background: #e3f2fd;
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .upi-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .upi-id {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            word-break: break-all;
+        }
+
+        .booking-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+
+        .btn-book:hover {
+            background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-color.available { background: #27ae60; }
+        .legend-color.occupied { background: #e74c3c; }
+        .legend-color.selected { background: #f39c12; }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .slots-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 10px;
+            }
+            
+            .slot-card {
+                padding: 15px 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 2% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🅿️ Available Parking Spots</h1>
+        </header>
+
+        <div class="search-info">
+            <h3>🔍 Search Details</h3>
+            <div class="search-details" id="searchDetails">
+                <!-- Search details will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="slots-container">
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color available"></div>
+                    <span>Available</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color occupied"></div>
+                    <span>Occupied</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color selected"></div>
+                    <span>Selected</span>
+                </div>
+            </div>
+
+            <!-- Parking Slots by Floor -->
+            <div class="floor-section">
+                <div class="floor-title">Ground Floor (GF)</div>
+                <div class="slots-grid" id="groundFloor">
+                    <!-- Ground floor slots will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="floor-section">
+                <div class="floor-title">First Floor (F1)</div>
+                <div class="slots-grid" id="firstFloor">
+                    <!-- First floor slots will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="floor-section">
+                <div class="floor-title">Second Floor (F2)</div>
+                <div class="slots-grid" id="secondFloor">
+                    <!-- Second floor slots will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="floor-section">
+                <div class="floor-title">Third Floor (F3)</div>
+                <div class="slots-grid" id="thirdFloor">
+                    <!-- Third floor slots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Modal -->
+        <div id="bookingModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎫 Book Parking Slot</h2>
+                    <span class="close" id="closeModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="slot-summary" id="slotSummary">
+                        <!-- Slot summary will be populated by JavaScript -->
+                    </div>
+
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Full Name *</label>
+                                <input type="text" id="customerName" name="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phoneNumber">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required pattern="[0-9]{10}">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vehicleNumber">Vehicle Number *</label>
+                                <input type="text" id="vehicleNumber" name="vehicleNumber" required placeholder="e.g., TN01AB1234">
+                            </div>
+                            <div class="form-group">
+                                <label for="idProofType">ID Proof Type *</label>
+                                <select id="idProofType" name="idProofType" required>
+                                    <option value="">Select ID Proof</option>
+                                    <option value="aadhar">Aadhar Card</option>
+                                    <option value="pan">PAN Card</option>
+                                    <option value="driving_license">Driving License</option>
+                                    <option value="voter_id">Voter ID</option>
+                                    <option value="passport">Passport</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="idProofNumber">ID Proof Number *</label>
+                            <input type="text" id="idProofNumber" name="idProofNumber" required>
+                        </div>
+
+                        <div class="payment-section">
+                            <h4>💳 Payment Method</h4>
+                            <div class="payment-methods">
+                                <div class="payment-option" onclick="selectPayment('cod')">
+                                    <input type="radio" id="cod" name="payment" value="cod">
+                                    <label for="cod">💰 Cash on Delivery</label>
+                                </div>
+                                <div class="payment-option" onclick="selectPayment('upi')">
+                                    <input type="radio" id="upi" name="payment" value="upi">
+                                    <label for="upi">📱 UPI Payment</label>
+                                </div>
+                            </div>
+
+                            <div class="upi-details" id="upiDetails">
+                                <h5>📱 UPI Payment Details</h5>
+                                <div class="qr-code">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f8f9fa'/%3E%3Ctext x='100' y='100' text-anchor='middle' dy='.3em' font-family='Arial' font-size='14' fill='%23666'%3EQR Code%3C/text%3E%3C/svg%3E" alt="UPI QR Code" id="qrCode">
+                                </div>
+                                <div class="upi-id">parkease@upi</div>
+                                <p style="text-align: center; color: #666; font-size: 0.9rem;">
+                                    Scan QR code or use UPI ID for payment
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="booking-buttons">
+                            <button type="button" class="btn btn-cancel" id="cancelBooking">Cancel</button>
+                            <button type="submit" class="btn btn-book">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchData = {
+            state: urlParams.get('state') || 'Tamil Nadu',
+            city: urlParams.get('city') || 'Chennai',
+            category: urlParams.get('category') || 'Shopping Mall',
+            location: urlParams.get('location') || 'Express Avenue',
+            vehicle: urlParams.get('vehicle') || 'car',
+            duration: urlParams.get('duration') || '2hrs'
+        };
+
+        // Pricing based on vehicle type and duration
+        const pricing = {
+            car: { base: 50, multiplier: 1 },
+            bike: { base: 20, multiplier: 0.4 },
+            bicycle: { base: 10, multiplier: 0.2 },
+            suv: { base: 70, multiplier: 1.4 },
+            truck: { base: 100, multiplier: 2 }
+        };
+
+        // Calculate price based on duration
+        function calculatePrice(vehicleType, duration) {
+            const basePrice = pricing[vehicleType]?.base || 50;
+            let finalPrice = basePrice;
+            
+            if (duration === 'weekly') {
+                finalPrice = basePrice * 24 * 7 * 0.8; // 20% weekly discount
+            } else if (duration === 'monthly') {
+                finalPrice = basePrice * 24 * 30 * 0.7; // 30% monthly discount
+            } else {
+                const hours = parseInt(duration) || 1;
+                finalPrice = basePrice * hours;
+            }
+            
+            return Math.round(finalPrice);
+        }
+
+        let selectedSlot = null;
+        let slots = [];
+
+        // Generate parking slots
+        function generateSlots() {
+            const floors = ['GF', 'F1', 'F2', 'F3'];
+            const slotsPerFloor = 50; // Total 200 slots
+            
+            floors.forEach(floor => {
+                for (let i = 1; i <= slotsPerFloor; i++) {
+                    const slotNumber = `${floor}-${String(i).padStart(3, '0')}`;
+                    const isOccupied = Math.random() < 0.3; // 30% occupied
+                    const price = calculatePrice(searchData.vehicle, searchData.duration);
+                    
+                    slots.push({
+                        number: slotNumber,
+                        floor: floor === 'GF' ? 'Ground Floor' : `Floor ${floor.charAt(1)}`,
+                        occupied: isOccupied,
+                        price: price
+                    });
+                }
+            });
+        }
+
+        // Display search details
+        function displaySearchDetails() {
+            const searchDetails = document.getElementById('searchDetails');
+            searchDetails.innerHTML = `
+                <div class="detail-item"><strong>State:</strong> ${searchData.state}</div>
+                <div class="detail-item"><strong>City:</strong> ${searchData.city}</div>
+                <div class="detail-item"><strong>Category:</strong> ${searchData.category}</div>
+                <div class="detail-item"><strong>Location:</strong> ${searchData.location}</div>
+                <div class="detail-item"><strong>Vehicle:</strong> ${searchData.vehicle}</div>
+                <div class="detail-item"><strong>Duration:</strong> ${searchData.duration}</div>
+            `;
+        }
+
+        // Display parking slots
+        function displaySlots() {
+            const floors = {
+                'GF': document.getElementById('groundFloor'),
+                'F1': document.getElementById('firstFloor'),
+                'F2': document.getElementById('secondFloor'),
+                'F3': document.getElementById('thirdFloor')
+            };
+
+            slots.forEach(slot => {
+                const floorCode = slot.number.split('-')[0];
+                const slotCard = document.createElement('div');
+                slotCard.className = `slot-card ${slot.occupied ? 'occupied' : ''}`;
+                slotCard.setAttribute('data-slot', slot.number);
+                
+                slotCard.innerHTML = `
+                    <div class="slot-number">${slot.number}</div>
+                    <div class="slot-floor">${slot.floor}</div>
+                    <div class="slot-status">${slot.occupied ? 'Occupied' : 'Available'}</div>
+                    <div class="slot-price">₹${slot.price}/${searchData.duration}${searchData.duration.includes('hr') ? '' : searchData.duration === 'weekly' ? ' week' : searchData.duration === 'monthly' ? ' month' : 'hr'}</div>
+                `;
+
+                if (!slot.occupied) {
+                    slotCard.addEventListener('click', () => selectSlot(slot));
+                }
+
+                floors[floorCode]?.appendChild(slotCard);
+            });
+        }
+
+        // Select a parking slot
+        function selectSlot(slot) {
+            // Remove previous selection
+            document.querySelectorAll('.slot-card.selected').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Select new slot
+            const slotCard = document.querySelector(`[data-slot="${slot.number}"]`);
+            slotCard.classList.add('selected');
+            selectedSlot = slot;
+
+            // Show booking modal
+            showBookingModal();
+        }
+
+        // Show booking modal
+        function showBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            const slotSummary = document.getElementById('slotSummary');
+            
+            slotSummary.innerHTML = `
+                <div class="summary-row">
+                    <span>Slot Number:</span>
+                    <span>${selectedSlot.number}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Floor:</span>
+                    <span>${selectedSlot.floor}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Vehicle Type:</span>
+                    <span>${searchData.vehicle.charAt(0).toUpperCase() + searchData.vehicle.slice(1)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Duration:</span>
+                    <span>${searchData.duration}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total Amount:</span>
+                    <span>₹${selectedSlot.price}</span>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        // Select payment method
+        function selectPayment(method) {
+            // Remove previous selection
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Select new payment method
+            const paymentOption = document.querySelector(`input[value="${method}"]`).closest('.payment-option');
+            paymentOption.classList.add('selected');
+            
+            // Check the radio button
+            document.getElementById(method).checked = true;
+
+            // Show/hide UPI details
+            const upiDetails = document.getElementById('upiDetails');
+            if (method === 'upi') {
+                upiDetails.style.display = 'block';
+            } else {
+                upiDetails.style.display = 'none';
+            }
+        }
+
+        // Handle form submission
+        function handleBookingSubmission(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const bookingData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                bookingData[key] = value;
+            }
+
+            // Validate required fields
+            const requiredFields = ['customerName', 'phoneNumber', 'vehicleNumber', 'idProofType', 'idProofNumber', 'payment'];
+            const missingFields = requiredFields.filter(field => !bookingData[field]);
+            
+            if (missingFields.length > 0) {
+                alert(`Please fill in all required fields: ${missingFields.join(', ')}`);
+                return;
+            }
+
+            // Simulate booking process
+            const loadingText = event.target.querySelector('.btn-book');
+            loadingText.textContent = 'Processing...';
+            loadingText.disabled = true;
+
+            setTimeout(() => {
+                alert(`🎉 Booking Confirmed!\n\nSlot: ${selectedSlot.number}\nAmount: ₹${selectedSlot.price}\nPayment: ${bookingData.payment.toUpperCase()}\n\nBooking ID: PK${Date.now()}\n\nThank you for choosing ParkEase!`);
+                
+                // Mark slot as occupied
+                selectedSlot.occupied = true;
+                const slotCard = document.querySelector(`[data-slot="${selectedSlot.number}"]`);
+                slotCard.classList.remove('selected');
+                slotCard.classList.add('occupied');
+                slotCard.innerHTML = `
+                    <div class="slot-number">${selectedSlot.number}</div>
+                    <div class="slot-floor">${selectedSlot.floor}</div>
+                    <div class="slot-status">Occupied</div>
+                    <div class="slot-price">₹${selectedSlot.price}</div>
+                `;
+                slotCard.style.cursor = 'not-allowed';
+                
+                // Close modal
+                closeModal();
+                
+                loadingText.textContent = 'Confirm Booking';
+                loadingText.disabled = false;
+            }, 2000);
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.style.display = 'none';
+            
+            // Clear form
+            document.getElementById('bookingForm').reset();
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.getElementById('upiDetails').style.display = 'none';
+            
+            // Remove slot selection
+            document.querySelectorAll('.slot-card.selected').forEach(card => {
+                card.classList.remove('selected');
+            });
+            selectedSlot = null;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            generateSlots();
+            displaySearchDetails();
+            displaySlots();
+
+            // Modal event listeners
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('cancelBooking').addEventListener('click', closeModal);
+            document.getElementById('bookingForm').addEventListener('submit', handleBookingSubmission);
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('bookingModal');
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

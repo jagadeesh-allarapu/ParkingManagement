@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ParkEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .state-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .state-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .state-header {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            padding: 15px;
+            margin: -25px -25px 20px -25px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+        }
+
+        .state-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .city-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .city-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .city-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a237e;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background: #f8f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #3949ab;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            color: #1a237e;
+            font-weight: 600;
+        }
+
+        .phone-number {
+            color: #d32f2f;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .phone-number:hover {
+            color: #b71c1c;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Contact ParkEase</h1>
+            <p>Your trusted parking solution across South India</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Tamil Nadu -->
+            <div class="state-card">
+                <div class="state-header">
+                    <h2>Tamil Nadu</h2>
+                    <p>Chennai • Coimbatore • Madurai • Trichy</p>
+                </div>
+                
+                <div class="city-section">
+                    <div class="city-name">Chennai</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Main Office</div>
+                            <div class="info-value"><a href="tel:+91-44-2234-5678" class="phone-number">+91-44-2234-5678</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-44-2234-5679" class="phone-number">+91-44-2234-5679</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98400-12345" class="phone-number">+91-98400-12345</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Support</div>
+                            <div class="info-value"><a href="tel:+91-98400-12346" class="phone-number">+91-98400-12346</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Coimbatore</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-422-234-5670" class="phone-number">+91-422-234-5670</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-422-234-5671" class="phone-number">+91-422-234-5671</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98430-12347" class="phone-number">+91-98430-12347</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Madurai</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-452-234-5672" class="phone-number">+91-452-234-5672</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-452-234-5673" class="phone-number">+91-452-234-5673</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98420-12348" class="phone-number">+91-98420-12348</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Trichy</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-431-234-5674" class="phone-number">+91-431-234-5674</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-431-234-5675" class="phone-number">+91-431-234-5675</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98410-12349" class="phone-number">+91-98410-12349</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Karnataka -->
+            <div class="state-card">
+                <div class="state-header">
+                    <h2>Karnataka</h2>
+                    <p>Bangalore • Mysore • Hubli</p>
+                </div>
+                
+                <div class="city-section">
+                    <div class="city-name">Bangalore</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Regional Office</div>
+                            <div class="info-value"><a href="tel:+91-80-2234-5676" class="phone-number">+91-80-2234-5676</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-80-2234-5677" class="phone-number">+91-80-2234-5677</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-99000-12350" class="phone-number">+91-99000-12350</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Support</div>
+                            <div class="info-value"><a href="tel:+91-99000-12351" class="phone-number">+91-99000-12351</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Mysore</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-821-234-5678" class="phone-number">+91-821-234-5678</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-821-234-5679" class="phone-number">+91-821-234-5679</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-99010-12352" class="phone-number">+91-99010-12352</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Hubli</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-836-234-5680" class="phone-number">+91-836-234-5680</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-836-234-5681" class="phone-number">+91-836-234-5681</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-99020-12353" class="phone-number">+91-99020-12353</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Andhra Pradesh -->
+            <div class="state-card">
+                <div class="state-header">
+                    <h2>Andhra Pradesh</h2>
+                    <p>Visakhapatnam • Vijayawada • Tirupati</p>
+                </div>
+                
+                <div class="city-section">
+                    <div class="city-name">Visakhapatnam</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Regional Office</div>
+                            <div class="info-value"><a href="tel:+91-891-234-5682" class="phone-number">+91-891-234-5682</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-891-234-5683" class="phone-number">+91-891-234-5683</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98480-12354" class="phone-number">+91-98480-12354</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Vijayawada</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-866-234-5684" class="phone-number">+91-866-234-5684</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-866-234-5685" class="phone-number">+91-866-234-5685</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98490-12355" class="phone-number">+91-98490-12355</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Tirupati</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-877-234-5686" class="phone-number">+91-877-234-5686</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-877-234-5687" class="phone-number">+91-877-234-5687</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98470-12356" class="phone-number">+91-98470-12356</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telangana -->
+            <div class="state-card">
+                <div class="state-header">
+                    <h2>Telangana</h2>
+                    <p>Hyderabad • Warangal • Karimnagar</p>
+                </div>
+                
+                <div class="city-section">
+                    <div class="city-name">Hyderabad</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Regional Office</div>
+                            <div class="info-value"><a href="tel:+91-40-2234-5688" class="phone-number">+91-40-2234-5688</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-40-2234-5689" class="phone-number">+91-40-2234-5689</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-99120-12357" class="phone-number">+91-99120-12357</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Support</div>
+                            <div class="info-value"><a href="tel:+91-99120-12358" class="phone-number">+91-99120-12358</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Warangal</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-870-234-5690" class="phone-number">+91-870-234-5690</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-870-234-5691" class="phone-number">+91-870-234-5691</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-99130-12359" class="phone-number">+91-99130-12359</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Karimnagar</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-878-234-5692" class="phone-number">+91-878-234-5692</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-878-234-5693" class="phone-number">+91-878-234-5693</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-99140-12360" class="phone-number">+91-99140-12360</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kerala -->
+            <div class="state-card">
+                <div class="state-header">
+                    <h2>Kerala</h2>
+                    <p>Kochi • Thiruvananthapuram • Kozhikode</p>
+                </div>
+                
+                <div class="city-section">
+                    <div class="city-name">Kochi</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Regional Office</div>
+                            <div class="info-value"><a href="tel:+91-484-234-5694" class="phone-number">+91-484-234-5694</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-484-234-5695" class="phone-number">+91-484-234-5695</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98470-12361" class="phone-number">+91-98470-12361</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Thiruvananthapuram</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-471-234-5696" class="phone-number">+91-471-234-5696</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-471-234-5697" class="phone-number">+91-471-234-5697</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98480-12362" class="phone-number">+91-98480-12362</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="city-section">
+                    <div class="city-name">Kozhikode</div>
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <div class="info-label">Branch Office</div>
+                            <div class="info-value"><a href="tel:+91-495-234-5698" class="phone-number">+91-495-234-5698</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Care</div>
+                            <div class="info-value"><a href="tel:+91-495-234-5699" class="phone-number">+91-495-234-5699</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Emergency</div>
+                            <div class="info-value"><a href="tel:+91-98490-12363" class="phone-number">+91-98490-12363</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>ParkEase - Smart Parking Solutions</h3>
+            <p>Available 24/7 for all your parking needs across South India</p>
+            <p>&copy; 2024 ParkEase. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
